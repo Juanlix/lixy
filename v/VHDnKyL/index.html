@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi wrap de Kick 2026 (audio corregido)</title>
+<meta name="description" content="Clip de Juanlix">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="Lixy">
+<meta property="og:title" content="Mi wrap de Kick 2026 (audio corregido)">
+<meta property="og:url" content="https://juanlix.github.io/lixy/v/VHDnKyL/">
+<meta property="og:image" content="https://juanlix.github.io/lixy/v/VHDnKyL/poster.jpg">
+<meta property="og:video" content="https://juanlix.github.io/lixy/v/VHDnKyL/video.mp4">
+<meta property="og:video:secure_url" content="https://juanlix.github.io/lixy/v/VHDnKyL/video.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="854">
+<meta property="og:video:height" content="480">
+<meta name="twitter:card" content="player">
+<meta name="twitter:player" content="https://juanlix.github.io/lixy/v/VHDnKyL/">
+<meta name="twitter:player:width" content="854">
+<meta name="twitter:player:height" content="480">
+<meta name="twitter:player:stream" content="https://juanlix.github.io/lixy/v/VHDnKyL/video.mp4">
+<meta name="twitter:player:stream:content_type" content="video/mp4">
+<meta name="twitter:title" content="Mi wrap de Kick 2026 (audio corregido)">
+<meta name="twitter:image" content="https://juanlix.github.io/lixy/v/VHDnKyL/poster.jpg">
+<link rel="icon" href="../../icono.png">
+<meta name="theme-color" content="#14110f">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #14110f; color: #efe7df; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; gap: 14px; }
+  .marco { width: min(100%, calc((100vh - 120px) * 854 / 480)); }
+  video { width: 100%; aspect-ratio: 854 / 480; max-height: calc(100vh - 120px); background: #000; border-radius: 12px; display: block; }
+  .pie { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: 17px; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+  .acciones { display: flex; gap: 8px; }
+  a, button { color: #efe7df; background: #2a231e; border: 1px solid #3a3029; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 13px; text-decoration: none; cursor: pointer; }
+  a:hover, button:hover { background: #3a3029; }
+  .marca { font-size: 12px; color: #8d7d70; }
+  #vencido { padding: 80px 20px; text-align: center; color: #8d7d70; background: #1f1a16; border-radius: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="marco">
+    <video poster="poster.jpg" controls playsinline preload="metadata" autoplay muted></video>
+    <div id="vencido" hidden>Este clip ya expiró.</div>
+  </div>
+  <div class="marco pie">
+    <div>
+      <h1>Mi wrap de Kick 2026 (audio corregido)</h1>
+      <div class="marca"><img src="../../logo.svg" alt="Lixy" style="height:22px;vertical-align:middle;margin-right:4px"> 71.8 MB<span id="cuando"></span></div>
+    </div>
+    <div class="acciones">
+      <button id="copiar" type="button">Copiar link</button>
+      <a id="bajar" href="video.mp4" download>Descargar</a>
+    </div>
+  </div>
+</main>
+<script>
+  // Arranca silenciado (los navegadores no dejan autoplay con sonido); al primer toque activa el audio.
+  const v = document.querySelector('video');
+  const FORMATO = 'mp4', EXPIRA = '2026-12-30T20:25:05.313Z';
+  if (EXPIRA && Date.now() > Date.parse(EXPIRA)) {
+    v.remove(); document.getElementById('vencido').hidden = false; document.getElementById('bajar').remove();
+  } else {
+    if (EXPIRA) document.getElementById('cuando').textContent = ' · se borra el ' + new Date(EXPIRA).toLocaleDateString('es-AR', { day: 'numeric', month: 'long' });
+    if (FORMATO === 'mp4') v.src = 'video.mp4';
+    else {
+      document.getElementById('bajar').remove();
+      if (v.canPlayType('application/vnd.apple.mpegurl')) v.src = 'video.m3u8';
+      else {
+        const s = document.createElement('script'); s.src = '../../hls.min.js';
+        s.onload = () => { const h = new Hls(); h.loadSource('video.m3u8'); h.attachMedia(v); };
+        document.head.append(s);
+      }
+    }
+  }
+  document.addEventListener('pointerdown', () => { if (v.muted) { v.muted = false; } }, { once: true });
+  document.getElementById('copiar').addEventListener('click', async (e) => {
+    try { await navigator.clipboard.writeText(location.href); e.target.textContent = '¡Copiado!'; } catch { e.target.textContent = location.href; }
+    setTimeout(() => e.target.textContent = 'Copiar link', 1800);
+  });
+</script>
+</body>
+</html>
